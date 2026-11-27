@@ -1,0 +1,41 @@
+Google ClusterData 2011-2: source attribution and transformations
+
+Dataset publisher: Google.
+Source authors named by the release: John Wilkes and Charles Reiss.
+Dataset: Google ClusterData 2011-2, May 2011 Borg cluster trace.
+Release: https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md
+Data: https://storage.googleapis.com/clusterdata-2011-2/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+License terms: https://creativecommons.org/licenses/by/4.0/
+
+SOURCES.json identifies the four original compressed inputs, their table and
+shard names, sizes, and official SHA-256 checksums. Machine events and machine
+attributes are complete tables. Task events and task constraints contain only
+the first shard of their respective 500-shard tables. The original compressed
+bytes are unchanged; local filenames identify their tables and shard numbers.
+
+The accompanying release description, schema CSV and official
+checksum file are unchanged source documentation. The release description
+states that the data and documentation are available under CC BY 4.0.
+
+Transformations used by this artifact:
+1. Decompress the four gzip inputs to CSV without editing their fields.
+2. Reconstruct machine availability and attributes at the five fixed trace
+   timestamps 1.2, 1.8, 2.4, 3.0 and 3.6 billion microseconds. Retain each task's
+   unique clean latest positive-time active or pending event and predicates at
+   that exact task-event timestamp. Record exclusions and source-row mappings.
+3. Project each retained snapshot to timestamp zero for the eligibility importer.
+   These projected rows describe the selected positive-time snapshot. The separate
+   strict time-zero check retains only unambiguous matching task-event versions.
+4. Canonicalize observed attribute expressions and evaluate their eligibility.
+   The three eligibility input files in this directory represent the fixed
+   3.6-billion-microsecond snapshot used by the primary performance study.
+5. Use deterministic machine samples, round-robin recovery owners, scalar
+   capacities derived from normalized total CPU, synthesized recovery demands,
+   and later machine-capacity events to construct recovery workloads. Ownership,
+   recovery demand and spare-capacity interpretation are experimental settings.
+
+The two small mathematical example inputs are created for this manuscript and
+are separate from the Google-derived workloads. Their purposes are listed in
+SOURCES.json. Reproduction commands and experimental protocols are in the
+artifact's main README.

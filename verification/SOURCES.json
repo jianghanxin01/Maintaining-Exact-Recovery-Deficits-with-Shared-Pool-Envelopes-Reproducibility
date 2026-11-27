@@ -1,0 +1,81 @@
+{
+  "dataset": "Google ClusterData 2011-2 (May 2011)",
+  "publisher": "Google",
+  "source_authors": [
+    "John Wilkes",
+    "Charles Reiss"
+  ],
+  "release_documentation": "https://github.com/google/cluster-data/blob/master/ClusterData2011_2.md",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "official_checksum_copy": "google_SHA256SUM",
+  "files": [
+    {
+      "file": "google_machine_attributes.csv.gz",
+      "source_object": "machine_attributes/part-00000-of-00001.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/machine_attributes/part-00000-of-00001.csv.gz",
+      "compressed_bytes": 143512147,
+      "decompressed_bytes": 1208643661,
+      "sha256": "c00fa68cfbffbaae874d6adac7e2650512ca812d4e9e04060867fe3b95434222",
+      "official_sha256": "c00fa68cfbffbaae874d6adac7e2650512ca812d4e9e04060867fe3b95434222",
+      "coverage": "Complete table"
+    },
+    {
+      "file": "google_machine_events.csv.gz",
+      "source_object": "machine_events/part-00000-of-00001.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/machine_events/part-00000-of-00001.csv.gz",
+      "compressed_bytes": 347211,
+      "decompressed_bytes": 2908858,
+      "sha256": "fc44b8d2b33a96a261382488789855be7a0ce338888c99930ff45cb592249664",
+      "official_sha256": "fc44b8d2b33a96a261382488789855be7a0ce338888c99930ff45cb592249664",
+      "coverage": "Complete table"
+    },
+    {
+      "file": "google_task_constraints_part00000.csv.gz",
+      "source_object": "task_constraints/part-00000-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_constraints/part-00000-of-00500.csv.gz",
+      "compressed_bytes": 600092,
+      "decompressed_bytes": 13192037,
+      "sha256": "584fd7bf4003397e0877e7e4dc05de65b9b7db7f25923d95ab89e92c484d407a",
+      "official_sha256": "584fd7bf4003397e0877e7e4dc05de65b9b7db7f25923d95ab89e92c484d407a",
+      "coverage": "First of 500 shards"
+    },
+    {
+      "file": "google_task_events_part00000.csv.gz",
+      "source_object": "task_events/part-00000-of-00500.csv.gz",
+      "url": "https://storage.googleapis.com/clusterdata-2011-2/task_events/part-00000-of-00500.csv.gz",
+      "compressed_bytes": 4139742,
+      "decompressed_bytes": 48233029,
+      "sha256": "eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18",
+      "official_sha256": "eae977d521bc6ed5d8deef56f1e06009d41844d4eb9a7e308e610d68e1b10f18",
+      "coverage": "First of 500 shards"
+    }
+  ],
+  "derived_inputs": [
+    {
+      "file": "eligibility_skeleton.txt",
+      "source": "results/temporal_structure/T3600000000/eligibility/eligibility_skeleton.txt",
+      "sha256": "191f7c7f2430175cd5b2aa710655cba4eb540b3efd0874f10950b6723bde2d55"
+    },
+    {
+      "file": "eligibility_pools.csv",
+      "source": "results/temporal_structure/T3600000000/eligibility/pools.csv",
+      "sha256": "05a8c0b95ea5a65f9d40d91325bd06d114a66b4a762e1ca44d289d1c06545daf"
+    },
+    {
+      "file": "eligibility_snapshot_time.txt",
+      "trace_timestamp_microseconds": 3600000000,
+      "minutes_after_observation_window_start": 50
+    }
+  ],
+  "illustrative_inputs": [
+    {
+      "file": "envelope_example.txt",
+      "purpose": "Two-chain shared-capacity example used in the manuscript"
+    },
+    {
+      "file": "zero_reward_dependency.txt",
+      "purpose": "Zero-reward dependency example for the closure construction"
+    }
+  ]
+}

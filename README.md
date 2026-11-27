@@ -1,13 +1,51 @@
-# Maintaining Exact Recovery Deficits with Shared-Pool Envelopes
+# Maintaining Exact Recovery Deficits in Shared Backup Pools
 
-This repository contains the experimental data, saved measurements, and C++17
-implementation for reviewers. The manuscript and supplement are available in
-the journal submission system.
+This repository accompanies *Maintaining Exact Recovery Deficits in Shared Backup Pools*.
+The original C++17 benchmark package was created under the earlier manuscript title,
+*Maintaining Exact Recovery Deficits with Shared-Pool Envelopes*. It contains the
+controller implementations, benchmark inputs, saved measurements and analysis tools.
+The Python checks below reproduce the reserve-sizing results in the revised paper.
 
 Authors: **Zehui Shao, Hanxin Jiang, Zhihua Chen, Jiafu Wan, Enqiang Zhu**.  
 Corresponding author: **Enqiang Zhu**, <zhuenqiang@gzhu.edu.cn>.
 
-## Download the review package
+## Reproduce the reserve-sizing results (v1.1.0)
+
+Use Python 3 from the repository root. The scripts use only the standard library.
+The 20 original workload files needed for this analysis are included in
+`verification/workloads/`. The reserve checks run independently of the full benchmark ZIP.
+
+```powershell
+python check_capacity_response.py
+python verification/reserve_audit.py
+python verification/reserve_audit.py --workloads verification/workloads
+```
+
+| Check | Expected result |
+| --- | --- |
+| Capacity-response formula versus maximum matching on individual slots | 497,664 exact comparisons pass. |
+| Decisions from the compact terminal states | The computed rows agree with all 20 rows in `verification/reserve_results.csv`. The verifier performs 15,626 fresh maximum-flow checks. |
+| Replay from the original workload files | All 50 updates per workload are replayed. The file hashes and reconstructed states match `verification/reserve_states.json`, and the same per-seed results are obtained. |
+
+Each row corresponds to one configuration with 16 alternative single-domain outages.
+Of 320 configuration–outage pairs, 318 initially had a positive deficit. A reserve
+outside all modeled domains could cover all outages for all 192 tested
+configuration–mask pairs. At existing sites, 16 of 2,137 configuration–mask–owner
+candidates could do so, in two configurations. Machine attributes and task predicates
+supply eligibility; recovery demands and pool ownership are simulated.
+
+### Input provenance
+
+The inputs are the 20 `observed_p1024_fill100_` workloads for seeds 0 through 19
+from `reproducibility/results/formal/observed_round0/workloads/` in the original
+[benchmark package at v1.0.2](https://github.com/jianghanxin01/Maintaining-Exact-Recovery-Deficits-with-Shared-Pool-Envelopes-Reproducibility/blob/v1.0.2/Reproduction%20Package.zip).
+Their SHA-256 values match the corresponding entries in its `ARTIFACT_SHA256.csv`.
+To check against your own extracted copy of the original package, give its
+`observed_round0/workloads` directory to `--workloads`. Use `--csv output.csv`
+to export a new results table. The source URLs and attribution for Google ClusterData
+are in [SOURCES.json](verification/SOURCES.json) and [ATTRIBUTION.txt](verification/ATTRIBUTION.txt).
+
+## Download the original C++ benchmark package
 
 The [project repository](https://github.com/jianghanxin01/Maintaining-Exact-Recovery-Deficits-with-Shared-Pool-Envelopes-Reproducibility)
 stores `Reproduction Package.zip` with Git LFS. If you already have the full
